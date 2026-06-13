@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "Palg5Zgs8nM=",
+  "dgSpecHash": "9NexGVbVkSc=",
   "success": true,
   "projectFilePath": "c:\\Users\\macak\\VideoGameCharacterApi\\VideoGameCharacterApi\\VideoGameCharacterApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\macak\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.8\\microsoft.aspnetcore.openapi.10.0.8.nupkg.sha512",
-    "C:\\Users\\macak\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
+    "C:\\Users\\macak\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512",
+    "C:\\Users\\macak\\.nuget\\packages\\scalar.aspnetcore\\2.16.3\\scalar.aspnetcore.2.16.3.nupkg.sha512"
   ],
   "logs": []
 }

@@ -31,3 +31,5 @@ c:\Users\macak\VideoGameCharacterApi\VideoGameCharacterApi\obj\Debug\net10.0\ref
 c:\Users\macak\VideoGameCharacterApi\VideoGameCharacterApi\obj\Debug\net10.0\VideoGameCharacterApi.pdb
 c:\Users\macak\VideoGameCharacterApi\VideoGameCharacterApi\obj\Debug\net10.0\VideoGameCharacterApi.genruntimeconfig.cache
 c:\Users\macak\VideoGameCharacterApi\VideoGameCharacterApi\obj\Debug\net10.0\ref\VideoGameCharacterApi.dll
+c:\Users\macak\VideoGameCharacterApi\VideoGameCharacterApi\bin\Debug\net10.0\Scalar.AspNetCore.dll
+c:\Users\macak\VideoGameCharacterApi\VideoGameCharacterApi\obj\Debug\net10.0\VideoGameCharacterApi.sourcelink.json
