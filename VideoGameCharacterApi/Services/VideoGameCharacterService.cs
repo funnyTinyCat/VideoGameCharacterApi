@@ -1,42 +1,88 @@
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
+using VideoGameCharacterApi.Data;
+using VideoGameCharacterApi.Dtos;
 using VideoGameCharacterApi.Models;
 
 namespace VideoGameCharacterApi.Services;
 
-public class VideoGameCharacterService : IVideoGameCharacterService
+public class VideoGameCharacterService(AppDbContext context) : IVideoGameCharacterService
 {
-    static List<Character> characters = new List<Character>
+  
+    public async Task<CreateCharacterResponseDto> AddCharacterAsync(CreateCharacterDto character)
     {
-        new Character { Id = 1, Name = "Mario", Game = "Super Mario Bros.", Role = "Hero" }, 
-        new Character { Id = 2, Name = "Link", Game = "The Legend of Zelda", Role = "Hero" },
-        new Character { Id = 3, Name = "Bowser", Game = "Super Mario Bros.", Role = "Villain" },
-        new Character { Id = 4, Name = "Zelda", Game = "The Legend of Zelda", Role = "Princess" }
-    };
+        var result = new Character
+        {
+            Name = character.Name,
+            Game = character.Game,
+            Role = character.Role
+        };
 
-    public Task<Character> AddCharacterAsync(Character character)
-    {
-        throw new NotImplementedException();
+        context.Characters.Add(result);
+        await context.SaveChangesAsync();
+
+        return new CreateCharacterResponseDto
+        {
+            Id = result.Id,
+            Name = result.Name,
+            Game = result.Game,
+            Role = result.Role
+        };
     }
 
-    public Task<bool> DeleteCharacterAsync(int id)
+    public async Task<bool> DeleteCharacterAsync(int id)
     {
-        throw new NotImplementedException();
+        var result = await context.Characters.FindAsync(id);
+
+        if (result is null)
+            return false;
+
+        context.Characters.Remove(result);
+        await context.SaveChangesAsync();
+
+        return true;
     }
 
-    public async Task<List<Character>> GetAllCharactersAsync()
+    public async Task<List<GetCharacterDto>> GetAllCharactersAsync()
     {
-        return await Task.FromResult(characters);
+        return await context.Characters.Select(c => new GetCharacterDto
+        {
+            Name = c.Name,
+            Game = c.Game,
+            Role = c.Role
+        }).ToListAsync();
     }
 
-    public async Task<Character?> GetCharacterByIdAsync(int id)
+    public async Task<GetCharacterDto?> GetCharacterByIdAsync(int id)
     {
-        var character = characters.FirstOrDefault(x => x.Id == id);
+        var character = await context.Characters.FindAsync(id);
 
-        return await Task.FromResult(character);
+        if (character is null)
+            return null;
+
+        GetCharacterDto characterResponse = new GetCharacterDto
+        {
+            Name = character.Name,
+            Game = character.Game,
+            Role = character.Role
+        };
+
+        return characterResponse;
     }
 
-    public Task<bool> UpdateCharacterAsync(int id, Character character)
+    public async Task<bool> UpdateCharacterAsync(int id, UpdateCharacterDto character)
     {
-        throw new NotImplementedException();
+        var existingCharacter = await context.Characters.FindAsync(id);
+
+        if (existingCharacter is null)
+            return false;
+
+        existingCharacter.Name = character.Name;
+        existingCharacter.Game = character.Game;
+        existingCharacter.Role = character.Role;
+
+        await context.SaveChangesAsync();
+
+        return true;
     }
 }

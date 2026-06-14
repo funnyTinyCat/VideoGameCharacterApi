@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using VideoGameCharacterApi.Dtos;
 using VideoGameCharacterApi.Models;
 using VideoGameCharacterApi.Services;
 
@@ -17,9 +19,11 @@ public class VideoGameCharactersController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<Character>>> GetCharacters()
+    public async Task<ActionResult<List<GetCharacterDto>>> GetCharacters()
     {
-        return Ok(await _videoGameCharacterService.GetAllCharactersAsync());
+        var characters = await  _videoGameCharacterService.GetAllCharactersAsync();
+
+        return Ok(characters);
     }
 
     [HttpGet("{id}")]
@@ -32,4 +36,29 @@ public class VideoGameCharactersController : ControllerBase
 
         return Ok(character);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<GetCharacterDto>> AddCharacter(CreateCharacterDto character)
+    {
+        var result = await _videoGameCharacterService.AddCharacterAsync(character);
+
+        return CreatedAtAction(nameof(GetCharacterById), new {id = result.Id}, result);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult> UpdateCharacter(int id, UpdateCharacterDto character)
+    {
+        var result = await _videoGameCharacterService.UpdateCharacterAsync(id, character);
+        
+        return result ? NoContent() : NotFound("Character with searched Id is not found.");
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> DeleteCharacter(int id)
+    {
+        var deleted = await _videoGameCharacterService.DeleteCharacterAsync(id);
+
+        return deleted ? NoContent() : NotFound("Character with the given Id was not found.");
+    }
+
 }
